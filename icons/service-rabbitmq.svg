@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="fg_service-rabbitmq" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></linearGradient></defs><path d="M2.5 8.5A3 3 0 0 1 5.5 5.5h6.6l2.6 3.2h11.8a3 3 0 0 1 3 3V24a3 3 0 0 1-3 3h-21a3 3 0 0 1-3-3z" fill="#c2410c"/>
+    <rect x="2.5" y="10.5" width="27" height="16.5" rx="3" fill="url(#fg_service-rabbitmq)"/>
+    <path d="M5.5 11.2h21" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/>
+    
+    <rect x="14.5" y="14" width="14" height="14" rx="4.2" fill="#0f172a" fill-opacity=".9" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+    <svg x="16.5" y="16" width="10" height="10" viewBox="0 0 128 128"><path fill="#ff6600" d="M119.517 51.188H79.291a3.641 3.641 0 0 1-3.64-3.642V5.62A5.605 5.605 0 0 0 70.028 0H55.66a5.606 5.606 0 0 0-5.627 5.62v41.646a3.913 3.913 0 0 1-3.92 3.925l-13.188.047c-2.176 0-3.972-1.75-3.926-3.926l.094-41.687A5.606 5.606 0 0 0 23.467 0H9.1a5.61 5.61 0 0 0-5.626 5.625V122.99c0 2.737 2.22 5.01 5.01 5.01h111.033a5.014 5.014 0 0 0 5.008-5.011V56.195a4.975 4.975 0 0 0-5.008-5.007zM100.66 95.242a6.545 6.545 0 0 1-6.525 6.524H82.791a6.545 6.545 0 0 1-6.523-6.524V83.9a6.545 6.545 0 0 1 6.523-6.524h11.343a6.545 6.545 0 0 1 6.525 6.523zm0 0"/></svg></svg>

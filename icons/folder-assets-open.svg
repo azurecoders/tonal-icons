@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="fg_folder-assets" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs><path d="M2.5 8.5A3 3 0 0 1 5.5 5.5h6.6l2.6 3.2h11.8a3 3 0 0 1 3 3V24a3 3 0 0 1-3 3h-21a3 3 0 0 1-3-3z" fill="#be185d"/>
+    <rect x="5" y="10" width="22" height="5" rx="1.2" fill="#0f172a" fill-opacity=".28"/>
+    <path d="M5.5 13.5h23a2 2 0 0 1 1.9 2.6l-2.5 9.2A2.5 2.5 0 0 1 25.5 27H4.8a2.3 2.3 0 0 1-2.2-2.9l2.4-9.2a1.8 1.8 0 0 1 .5-1.4z" fill="url(#fg_folder-assets)"/>
+    <path d="M6.8 14.3h21" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/>
+    
+    <rect x="14.5" y="14" width="14" height="14" rx="4.2" fill="#0f172a" fill-opacity=".86" stroke="#fbcfe8" stroke-opacity=".45" stroke-width="1"/>
+    <g color="#fbcfe8"><rect x="17.3" y="17.8" width="8.4" height="6.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="19.8" cy="20" r=".9" fill="currentColor"/><path d="M18.2 23.4l2.2-2 1.6 1.4 1.3-1.2 1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.3"/></g></svg>

@@ -1,0 +1,33 @@
+{
+  "name": "tonal-icons",
+  "displayName": "Tonal Icons",
+  "description": "Clean, cohesive vector file and folder icons designed for dark and light VS Code themes.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "icons",
+    "icon-theme",
+    "file-icons",
+    "minimal",
+    "tonal"
+  ],
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "tonal-icons",
+        "label": "Tonal Icons",
+        "path": "./icons.json"
+      }
+    ]
+  }
+}

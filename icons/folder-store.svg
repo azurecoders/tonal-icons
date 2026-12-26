@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="fg_folder-store" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7e22ce"/></linearGradient></defs><path d="M2.5 8.5A3 3 0 0 1 5.5 5.5h6.6l2.6 3.2h11.8a3 3 0 0 1 3 3V24a3 3 0 0 1-3 3h-21a3 3 0 0 1-3-3z" fill="#7e22ce"/>
+    <rect x="2.5" y="10.5" width="27" height="16.5" rx="3" fill="url(#fg_folder-store)"/>
+    <path d="M5.5 11.2h21" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/>
+    
+    <rect x="14.5" y="14" width="14" height="14" rx="4.2" fill="#0f172a" fill-opacity=".86" stroke="#e9d5ff" stroke-opacity=".45" stroke-width="1"/>
+    <g color="#e9d5ff"><path d="M21.5 17l4.5 2.3-4.5 2.3-4.5-2.3zM17 22.5l4.5 2.3 4.5-2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

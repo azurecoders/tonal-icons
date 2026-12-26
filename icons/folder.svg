@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="fg_folder" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7c93c3"/><stop offset="1" stop-color="#475a85"/></linearGradient></defs><path d="M2.5 8.5A3 3 0 0 1 5.5 5.5h6.6l2.6 3.2h11.8a3 3 0 0 1 3 3V24a3 3 0 0 1-3 3h-21a3 3 0 0 1-3-3z" fill="#475a85"/>
+    <rect x="2.5" y="10.5" width="27" height="16.5" rx="3" fill="url(#fg_folder)"/>
+    <path d="M5.5 11.2h21" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>

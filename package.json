@@ -4,6 +4,11 @@
   "description": "Clean, cohesive vector file and folder icons designed for dark and light VS Code themes.",
   "version": "1.0.0",
   "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/azurecoders/tonal-icons"
@@ -12,10 +17,6 @@
     "url": "https://github.com/azurecoders/tonal-icons/issues"
   },
   "homepage": "https://github.com/azurecoders/tonal-icons#readme",
-  "galleryBanner": {
-    "color": "#0f172a",
-    "theme": "dark"
-  },
   "engines": {
     "vscode": "^1.70.0"
   },

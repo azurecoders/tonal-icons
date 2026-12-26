@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const CONFIG = {
   id: "tonal-icons",
@@ -641,8 +642,126 @@ for (const line of services.trim().split("\n")) {
 }
 
 // ============================================================================
-// 5. WRITE THEME JSON & MARKETPLACE PACKAGE.JSON
+// 5. GENERATE 256x256 PNG LOGO (Swiss dark tile + layered folder & accent bars)
 // ============================================================================
+function generateIconPng(filepath) {
+  const size = 256;
+  const raw = Buffer.alloc(size * (size * 4 + 1));
+
+  const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const lerp = (a, b, t) => a + (b - a) * clamp(t);
+  const sdRoundRect = (x, y, cx, cy, hw, hh, r) => {
+    const dx = Math.abs(x - cx) - hw + r;
+    const dy = Math.abs(y - cy) - hh + r;
+    return (
+      Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) +
+      Math.min(Math.max(dx, dy), 0) -
+      r
+    );
+  };
+  const blend = (idx, [sr, sg, sb], sa) => {
+    if (sa <= 0) return;
+    const da = raw[idx + 3] / 255;
+    const outA = sa + da * (1 - sa);
+    if (outA <= 0) return;
+    raw[idx] = Math.round((sr * sa + raw[idx] * da * (1 - sa)) / outA);
+    raw[idx + 1] = Math.round((sg * sa + raw[idx + 1] * da * (1 - sa)) / outA);
+    raw[idx + 2] = Math.round((sb * sa + raw[idx + 2] * da * (1 - sa)) / outA);
+    raw[idx + 3] = Math.round(outA * 255);
+  };
+
+  for (let y = 0; y < size; y++) {
+    const rowStart = y * (size * 4 + 1);
+    raw[rowStart] = 0; // PNG filter: None
+    for (let x = 0; x < size; x++) {
+      const idx = rowStart + 1 + x * 4;
+      const px = x + 0.5;
+      const py = y + 0.5;
+
+      // Dark slate rounded tile matching galleryBanner (#0f172a)
+      const dBase = sdRoundRect(px, py, 128, 128, 120, 120, 48);
+      blend(idx, [15, 23, 42], clamp(0.5 - dBase));
+
+      // Subtle architectural rim (#334155)
+      const dRim = Math.abs(dBase + 2) - 1;
+      blend(idx, [51, 65, 85], clamp(0.5 - dRim) * 0.9);
+
+      // Folder back plate with left tab (#1d4ed8 -> #1e40af)
+      const dTab = sdRoundRect(px, py, 92, 86, 36, 18, 12);
+      const dBack = sdRoundRect(px, py, 128, 126, 72, 48, 18);
+      const dFolderBack = Math.min(dTab, dBack);
+      blend(idx, [29, 78, 216], clamp(0.5 - dFolderBack));
+
+      // Folder front body with vertical gradient (#38bdf8 -> #0284c7)
+      const dFront = sdRoundRect(px, py, 128, 140, 72, 44, 18);
+      if (dFront < 1) {
+        const t = (py - 96) / 88;
+        blend(
+          idx,
+          [lerp(56, 2, t), lerp(189, 132, t), lerp(248, 199, t)],
+          clamp(0.5 - dFront),
+        );
+      }
+
+      // Soft top sheen on front flap
+      const dSheen = sdRoundRect(px, py, 128, 101, 56, 2, 2);
+      blend(idx, [255, 255, 255], clamp(0.5 - dSheen) * 0.35);
+
+      // Floating dark badge card on bottom-right corner (#0f172a + rim)
+      const dBadge = sdRoundRect(px, py, 166, 162, 42, 34, 14);
+      blend(idx, [15, 23, 42], clamp(0.5 - dBadge) * 0.95);
+      const dBadgeRim = Math.abs(dBadge + 1.5) - 1;
+      blend(idx, [125, 211, 252], clamp(0.5 - dBadgeRim) * 0.55);
+
+      // Three crisp tonal vector bars inside badge (emerald, gold, coral)
+      const dBar1 = sdRoundRect(px, py, 158, 148, 18, 4.2, 4);
+      blend(idx, [52, 211, 153], clamp(0.5 - dBar1));
+      const dBar2 = sdRoundRect(px, py, 166, 162, 24, 4.2, 4);
+      blend(idx, [251, 191, 36], clamp(0.5 - dBar2));
+      const dBar3 = sdRoundRect(px, py, 154, 176, 14, 4.2, 4);
+      blend(idx, [251, 113, 133], clamp(0.5 - dBar3));
+    }
+  }
+
+  const crcTable = new Uint32Array(256).map((_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc32 = (buf) => {
+    let c = 0xffffffff;
+    for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length, 0);
+    const t = Buffer.from(type, "ascii");
+    const crcBuf = Buffer.alloc(4);
+    crcBuf.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
+    return Buffer.concat([len, t, data, crcBuf]);
+  };
+
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(size, 0);
+  ihdr.writeUInt32BE(size, 4);
+  ihdr[8] = 8; // 8-bit depth
+  ihdr[9] = 6; // RGBA
+
+  const png = Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk("IHDR", ihdr),
+    chunk("IDAT", zlib.deflateSync(raw)),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+
+  fs.writeFileSync(filepath, png);
+}
+
+// ============================================================================
+// 6. WRITE ICON.PNG, THEME JSON & MARKETPLACE PACKAGE.JSON
+// ============================================================================
+generateIconPng("icon.png");
 fs.writeFileSync("icons.json", JSON.stringify(theme, null, 2));
 fs.writeFileSync(
   "package.json",
@@ -654,6 +773,7 @@ fs.writeFileSync(
       version: CONFIG.version,
       publisher: CONFIG.publisher,
       license: "MIT",
+      icon: "icon.png",
       galleryBanner: { color: "#0f172a", theme: "dark" },
       repository: {
         type: "git",

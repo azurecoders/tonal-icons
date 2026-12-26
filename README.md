@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./icon.png" alt="Tonal Icons Logo" width="128" height="128" />
+
 # Tonal Icons
 
 **Clean, cohesive vector file and folder icons designed for dark and light VS Code themes — generated from a single declarative template engine.**
@@ -222,6 +224,7 @@ Every single hex color code defined inside [`build.js`](./build.js).
 tonal-icons/
 ├── icons/              # Generated vector SVG icons (159 files)
 ├── build.js            # Declarative icon & manifest generator template
+├── icon.png            # Procedurally generated 256×256 extension logo
 ├── icons.json          # VS Code icon theme mapping manifest
 ├── package.json        # VS Code extension manifest
 ├── package-lock.json   # Dependency lockfile (devicon)

@@ -8,6 +8,7 @@ const CONFIG = {
   description:
     "Clean, cohesive vector file and folder icons designed for dark and light VS Code themes.",
   version: "1.0.0",
+  repoUrl: "https://github.com/azurecoders/tonal-icons",
 };
 
 fs.rmSync("icons", { recursive: true, force: true });
@@ -654,6 +655,14 @@ fs.writeFileSync(
       publisher: CONFIG.publisher,
       license: "MIT",
       galleryBanner: { color: "#0f172a", theme: "dark" },
+      repository: {
+        type: "git",
+        url: CONFIG.repoUrl,
+      },
+      bugs: {
+        url: `${CONFIG.repoUrl}/issues`,
+      },
+      homepage: `${CONFIG.repoUrl}#readme`,
       engines: { vscode: "^1.70.0" },
       categories: ["Themes"],
       keywords: ["icons", "icon-theme", "file-icons", "minimal", "tonal"],
